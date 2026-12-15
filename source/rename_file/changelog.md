@@ -1,4 +1,8 @@
 
+**<span style="color:#56adda">0.0.16</span>**
+- add default case option value to prevent invalid setting when key missing from settings
+- fixed incorrect path construction of .unmanic file in postprocessor
+
 **<span style="color:#56adda">0.0.15</span>**
 - add option for setting case for appended or replaced pathname elements
 - edit relevant .unmanic file and replace old name with new name so file is not reprocessed

@@ -49,9 +49,9 @@ class Settings(PluginSettings):
         "modify_name_fields":           True,
         "get_rez_from_height":          False,
         "repl_no_codec":                "",
-        "case":                         "",
-        "map_hevc":                     "",
-        "mapped_hevc_name":             "",
+        "case":                         "lower",
+        "map_hevc":                     False,
+        "mapped_hevc_name":             "x265",
         "append_video_resolution":      "",
         "append_audio_codec":           "",
         "append_audio_channel_layout":  "",
@@ -297,7 +297,7 @@ def append(data, settings, abspath, streams):
         return ""
 
 def replace(data, settings, abspath, streams):
-    case = settings.get_setting('case')
+    case = settings.get_setting('case') or 'lower'
     basename = os.path.basename(abspath)
     dirname = os.path.dirname(abspath)
     parsed_info = PTN.parse(basename, standardise=False)
@@ -466,8 +466,11 @@ def on_postprocessor_task_results(data):
             newpath = replace(data, settings, abspath, streams)
 
         if newpath:
-            directory_info = UnmanicDirectoryInfo(os.path.dirname(orig_basename))
-            path = Path(os.path.join(directory_info, '.unmanic'))
-            path.write_text(path.read_text().replace(os.path.basename(orig_basename.lower()), os.path.basename(newpath.lower())))
+            unmanic_file = Path(os.path.dirname(orig_basename), '.unmanic')
+            if unmanic_file.exists():
+                unmanic_file.write_text(
+                    unmanic_file.read_text().replace(
+                        os.path.basename(orig_basename.lower()),
+                        os.path.basename(newpath.lower())))
 
     return data
